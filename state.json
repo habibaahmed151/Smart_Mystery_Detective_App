@@ -1,0 +1,601 @@
+{
+ "cases": [
+  {
+   "id": "CASE-001",
+   "name": "The Missing Diamond",
+   "type": "Theft",
+   "item": "The Blue Star (rare diamond)",
+   "context": "Museum exhibition",
+   "date": "2026-03-14",
+   "status": "Open",
+   "suspects": [
+    "P001",
+    "P002",
+    "P003"
+   ],
+   "witnesses": [
+    "P010"
+   ],
+   "evidence": [
+    "E001",
+    "E002",
+    "E003",
+    "E004",
+    "E005"
+   ]
+  },
+  {
+   "id": "CASE-002",
+   "name": "The Auction House Mystery",
+   "type": "Theft",
+   "item": "Aurora Necklace (diamond necklace)",
+   "context": "Private jewelry auction",
+   "date": "2026-05-09",
+   "status": "Open",
+   "suspects": [
+    "P004",
+    "P005",
+    "P006"
+   ],
+   "witnesses": [
+    "P011"
+   ],
+   "evidence": [
+    "E006",
+    "E007",
+    "E008",
+    "E009",
+    "E010"
+   ]
+  },
+  {
+   "id": "CASE-003",
+   "name": "The Royal Vault Secret",
+   "type": "Theft",
+   "item": "The Crown Ember (historic diamond)",
+   "context": "Routine vault audit",
+   "date": "2026-07-21",
+   "status": "Open",
+   "suspects": [
+    "P007",
+    "P008",
+    "P009"
+   ],
+   "witnesses": [
+    "P012"
+   ],
+   "evidence": [
+    "E011",
+    "E012",
+    "E013",
+    "E014",
+    "E015"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "P001",
+   "name": "Michael Brown",
+   "role": "Visitor",
+   "background": "Had a possible financial motive",
+   "kind": "Suspect",
+   "cases": [
+    "CASE-001"
+   ],
+   "classes": [
+    "CandidateForFurtherInvestigation",
+    "DocumentedInterest"
+   ],
+   "headline": "CandidateForFurtherInvestigation",
+   "evidence": [
+    "E001",
+    "E002",
+    "E005"
+   ],
+   "motive": [
+    "M001"
+   ],
+   "account": [],
+   "access": [],
+   "alibi": []
+  },
+  {
+   "id": "P002",
+   "name": "Sarah Wilson",
+   "role": "Museum Curator",
+   "background": "Had authorized access",
+   "kind": "Suspect",
+   "cases": [
+    "CASE-001"
+   ],
+   "classes": [
+    "RoutineAccessOnly"
+   ],
+   "headline": "RoutineAccessOnly",
+   "evidence": [
+    "E003"
+   ],
+   "motive": [],
+   "account": [],
+   "access": [
+    "L002"
+   ],
+   "alibi": []
+  },
+  {
+   "id": "P003",
+   "name": "David Clark",
+   "role": "Maintenance Contractor",
+   "background": "Had previous access to the exhibition area",
+   "kind": "Suspect",
+   "cases": [
+    "CASE-001"
+   ],
+   "classes": [
+    "NoSupportedFlag"
+   ],
+   "headline": "NoSupportedFlag",
+   "evidence": [],
+   "motive": [],
+   "account": [],
+   "access": [
+    "L002"
+   ],
+   "alibi": []
+  },
+  {
+   "id": "P004",
+   "name": "Daniel White",
+   "role": "Jewelry Collector",
+   "background": "Had previously expressed interest in the necklace",
+   "kind": "Suspect",
+   "cases": [
+    "CASE-002"
+   ],
+   "classes": [
+    "DocumentedInterest"
+   ],
+   "headline": "DocumentedInterest",
+   "evidence": [
+    "E006",
+    "E010"
+   ],
+   "motive": [
+    "M002"
+   ],
+   "account": [],
+   "access": [],
+   "alibi": []
+  },
+  {
+   "id": "P005",
+   "name": "Olivia Green",
+   "role": "Auction Coordinator",
+   "background": "Managed the auction event",
+   "kind": "Suspect",
+   "cases": [
+    "CASE-002"
+   ],
+   "classes": [
+    "RoutineAccessOnly"
+   ],
+   "headline": "RoutineAccessOnly",
+   "evidence": [
+    "E008"
+   ],
+   "motive": [],
+   "account": [],
+   "access": [
+    "L003"
+   ],
+   "alibi": []
+  },
+  {
+   "id": "P006",
+   "name": "Emma Taylor",
+   "role": "Security Assistant",
+   "background": "Worked in the auction building",
+   "kind": "Suspect",
+   "cases": [
+    "CASE-002"
+   ],
+   "classes": [
+    "RoutineAccessOnly"
+   ],
+   "headline": "RoutineAccessOnly",
+   "evidence": [
+    "E009"
+   ],
+   "motive": [],
+   "account": [],
+   "access": [
+    "L004"
+   ],
+   "alibi": []
+  },
+  {
+   "id": "P007",
+   "name": "Victor Adams",
+   "role": "Collection Manager",
+   "background": "Responsible for managing the collection",
+   "kind": "Suspect",
+   "cases": [
+    "CASE-003"
+   ],
+   "classes": [
+    "RoutineAccessOnly"
+   ],
+   "headline": "RoutineAccessOnly",
+   "evidence": [
+    "E012"
+   ],
+   "motive": [],
+   "account": [],
+   "access": [
+    "L006"
+   ],
+   "alibi": []
+  },
+  {
+   "id": "P008",
+   "name": "Nina Roberts",
+   "role": "Security Technician",
+   "background": "Responsible for maintaining security systems",
+   "kind": "Suspect",
+   "cases": [
+    "CASE-003"
+   ],
+   "classes": [
+    "AccountAssociatedWithAnomaly"
+   ],
+   "headline": "AccountAssociatedWithAnomaly",
+   "evidence": [],
+   "motive": [],
+   "account": [
+    "AC001"
+   ],
+   "access": [
+    "L007"
+   ],
+   "alibi": []
+  },
+  {
+   "id": "P009",
+   "name": "Adam Miller",
+   "role": "Family Representative",
+   "background": "Had authorized access to the collection",
+   "kind": "Suspect",
+   "cases": [
+    "CASE-003"
+   ],
+   "classes": [
+    "AlibiNeedsVerification"
+   ],
+   "headline": "AlibiNeedsVerification",
+   "evidence": [
+    "E014"
+   ],
+   "motive": [],
+   "account": [],
+   "access": [
+    "L006"
+   ],
+   "alibi": [
+    "A001"
+   ]
+  },
+  {
+   "id": "P010",
+   "name": "Witness One",
+   "role": "Museum Visitor",
+   "background": "Reported seeing a maintenance worker near the gallery",
+   "kind": "Witness",
+   "cases": []
+  },
+  {
+   "id": "P011",
+   "name": "Witness Two",
+   "role": "Auction Attendee",
+   "background": "Noticed someone carrying a jewelry box near the exit",
+   "kind": "Witness",
+   "cases": []
+  },
+  {
+   "id": "P012",
+   "name": "Witness Three",
+   "role": "Vault Staff Member",
+   "background": "Reported seeing a person near the vault",
+   "kind": "Witness",
+   "cases": []
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E001",
+   "type": "Fingerprint",
+   "description": "Partial fingerprint recovered from display case; preliminary comparison indicates a possible match",
+   "status": "Preliminary",
+   "reliability": "Medium",
+   "role": "Presence",
+   "date": "2026-03-15",
+   "location": [
+    "L001"
+   ],
+   "account": [],
+   "persons": [
+    "P001"
+   ],
+   "counted": false,
+   "presence": true
+  },
+  {
+   "id": "E002",
+   "type": "CCTV",
+   "description": "Footage shows Michael near the exhibition area (establishes presence only)",
+   "status": "Verified",
+   "reliability": "High",
+   "role": "Presence",
+   "date": "2026-03-14",
+   "location": [
+    "L002"
+   ],
+   "account": [],
+   "persons": [
+    "P001"
+   ],
+   "counted": true,
+   "presence": true
+  },
+  {
+   "id": "E003",
+   "type": "AccessRecord",
+   "description": "Sarah's authorized entry during the relevant period",
+   "status": "Verified",
+   "reliability": "High",
+   "role": "RoutineAccess",
+   "date": "2026-03-14",
+   "location": [
+    "L002"
+   ],
+   "account": [],
+   "persons": [
+    "P002"
+   ],
+   "counted": true,
+   "presence": false
+  },
+  {
+   "id": "E004",
+   "type": "Statement",
+   "description": "Witness reports seeing a maintenance worker near the gallery; the witness did not identify anyone and the statement is not linked to any named person",
+   "status": "Unverified",
+   "reliability": "Low",
+   "role": "Statement",
+   "date": "2026-03-15",
+   "location": [
+    "L002"
+   ],
+   "account": [],
+   "persons": [],
+   "counted": false,
+   "presence": false
+  },
+  {
+   "id": "E005",
+   "type": "FinancialRecord",
+   "description": "Documents indicate Michael had significant financial difficulties",
+   "status": "Verified",
+   "reliability": "High",
+   "role": "Motive",
+   "date": "2026-02-28",
+   "location": [],
+   "account": [],
+   "persons": [
+    "P001"
+   ],
+   "counted": true,
+   "presence": false
+  },
+  {
+   "id": "E006",
+   "type": "PurchaseRecord",
+   "description": "Daniel previously attempted to purchase the necklace (documented interest only; no link to the incident)",
+   "status": "Verified",
+   "reliability": "High",
+   "role": "Interest",
+   "date": "2026-04-02",
+   "location": [],
+   "account": [],
+   "persons": [
+    "P004"
+   ],
+   "counted": true,
+   "presence": false
+  },
+  {
+   "id": "E007",
+   "type": "Statement",
+   "description": "A witness noticed someone carrying a jewelry box near the exit; the person was not identified",
+   "status": "Unverified",
+   "reliability": "Low",
+   "role": "Statement",
+   "date": "2026-05-09",
+   "location": [
+    "L005"
+   ],
+   "account": [],
+   "persons": [],
+   "counted": false,
+   "presence": false
+  },
+  {
+   "id": "E008",
+   "type": "AccessRecord",
+   "description": "Olivia's staff access was recorded near the exhibition room",
+   "status": "Verified",
+   "reliability": "High",
+   "role": "RoutineAccess",
+   "date": "2026-05-09",
+   "location": [
+    "L003"
+   ],
+   "account": [],
+   "persons": [
+    "P005"
+   ],
+   "counted": true,
+   "presence": false
+  },
+  {
+   "id": "E009",
+   "type": "CCTV",
+   "description": "Emma appears in footage near the security office (her normal workplace)",
+   "status": "Verified",
+   "reliability": "High",
+   "role": "Presence",
+   "date": "2026-05-09",
+   "location": [
+    "L004"
+   ],
+   "account": [],
+   "persons": [
+    "P006"
+   ],
+   "counted": true,
+   "presence": true
+  },
+  {
+   "id": "E010",
+   "type": "CommunicationRecord",
+   "description": "Messages show Daniel asking about the necklace's availability (documented interest only; no link to the incident)",
+   "status": "Verified",
+   "reliability": "High",
+   "role": "Interest",
+   "date": "2026-04-20",
+   "location": [],
+   "account": [],
+   "persons": [
+    "P004"
+   ],
+   "counted": true,
+   "presence": false
+  },
+  {
+   "id": "E011",
+   "type": "SecurityLog",
+   "description": "An unusual maintenance event was recorded under Nina's security account; who actually performed it is not established",
+   "status": "Verified",
+   "reliability": "High",
+   "role": "Anomaly",
+   "date": "2026-07-19",
+   "location": [
+    "L007"
+   ],
+   "account": [
+    "AC001"
+   ],
+   "persons": [],
+   "counted": true,
+   "presence": false
+  },
+  {
+   "id": "E012",
+   "type": "AccessRecord",
+   "description": "Victor's authorized access was recorded during the relevant period",
+   "status": "Verified",
+   "reliability": "High",
+   "role": "RoutineAccess",
+   "date": "2026-07-19",
+   "location": [
+    "L006"
+   ],
+   "account": [],
+   "persons": [
+    "P007"
+   ],
+   "counted": true,
+   "presence": false
+  },
+  {
+   "id": "E013",
+   "type": "Statement",
+   "description": "A staff member reported seeing a person near the vault; the person was not identified",
+   "status": "Unverified",
+   "reliability": "Low",
+   "role": "Statement",
+   "date": "2026-07-20",
+   "location": [
+    "L006"
+   ],
+   "account": [],
+   "persons": [],
+   "counted": false,
+   "presence": false
+  },
+  {
+   "id": "E014",
+   "type": "AlibiRecord",
+   "description": "Adam provided documentation placing him at another location (covers only part of the period)",
+   "status": "Pending",
+   "reliability": "Medium",
+   "role": "Alibi",
+   "date": "2026-07-19",
+   "location": [],
+   "account": [],
+   "persons": [
+    "P009"
+   ],
+   "counted": false,
+   "presence": false
+  },
+  {
+   "id": "E015",
+   "type": "SystemReport",
+   "description": "The security system recorded an unexplained interruption; not linked to any person or account",
+   "status": "Verified",
+   "reliability": "High",
+   "role": "Anomaly",
+   "date": "2026-07-19",
+   "location": [
+    "L007"
+   ],
+   "account": [],
+   "persons": [],
+   "counted": true,
+   "presence": false
+  }
+ ],
+ "locations": [
+  {
+   "id": "L003",
+   "name": "Auction Exhibition Room"
+  },
+  {
+   "id": "L006",
+   "name": "Vault Entrance"
+  },
+  {
+   "id": "L007",
+   "name": "Vault Security Control System"
+  },
+  {
+   "id": "L002",
+   "name": "Exhibition Gallery"
+  },
+  {
+   "id": "L001",
+   "name": "Blue Star Display Case"
+  },
+  {
+   "id": "L004",
+   "name": "Auction Security Office"
+  },
+  {
+   "id": "L005",
+   "name": "Auction House Exit"
+  }
+ ],
+ "rules": "ontology",
+ "changes": []
+}
