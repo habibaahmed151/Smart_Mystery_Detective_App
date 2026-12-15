@@ -125,4 +125,4 @@ if __name__ == "__main__":
     if not shutil.which("java"):
         print("WARNING: Java was not found on PATH. The HermiT reasoner needs Java; the page will show an error until it is installed.")
     print(f"\nSmart Mystery Detective is starting. Open http://127.0.0.1:{port} in your browser.\n")
-    app.run(host="127.0.0.1", port=port, debug=False)
+    app.run(host="0.0.0.0", port=port, debug=False)
