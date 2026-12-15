@@ -1,0 +1,1442 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/smart-mystery-detective"
+         xmlns="http://www.semanticweb.org/smart-mystery-detective#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/smart-mystery-detective"/>
+
+<owl:ObjectProperty rdf:about="#involvedIn">
+  <rdfs:domain rdf:resource="#Person"/>
+  <rdfs:range rdf:resource="#Case"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#linkedTo">
+  <rdfs:domain rdf:resource="#Suspect"/>
+  <rdfs:range rdf:resource="#Evidence"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasAccess">
+  <rdfs:domain rdf:resource="#Suspect"/>
+  <rdfs:range rdf:resource="#Location"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#recordedUnder">
+  <rdfs:domain rdf:resource="#Evidence"/>
+  <rdfs:range rdf:resource="#Account"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasAlibi">
+  <rdfs:domain rdf:resource="#Suspect"/>
+  <rdfs:range rdf:resource="#Alibi"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#foundAt">
+  <rdfs:domain rdf:resource="#Evidence"/>
+  <rdfs:range rdf:resource="#Location"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasSuspect">
+  <rdfs:domain rdf:resource="#Case"/>
+  <rdfs:range rdf:resource="#Suspect"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasWitness">
+  <rdfs:domain rdf:resource="#Case"/>
+  <rdfs:range rdf:resource="#Witness"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasEvidence">
+  <rdfs:domain rdf:resource="#Case"/>
+  <rdfs:range rdf:resource="#Evidence"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#supportedBy">
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Motive"/>
+        <rdf:Description rdf:about="#Alibi"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="#Evidence"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#ownsAccount">
+  <rdfs:domain rdf:resource="#Person"/>
+  <rdfs:range rdf:resource="#Account"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#reportedBy">
+  <rdfs:domain rdf:resource="#Statement"/>
+  <rdfs:range rdf:resource="#Witness"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasMotive">
+  <rdfs:domain rdf:resource="#Suspect"/>
+  <rdfs:range rdf:resource="#Motive"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#evidenceRole">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Evidence"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#caseName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Case"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#crimeType">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Case"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#personRole">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Person"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#evidenceDescription">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Evidence"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#stolenItem">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Case"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#evidenceDate">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Evidence"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#caseContext">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Case"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#locationName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Location"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#evidenceStatus">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Evidence"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#coversFullPeriod">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Evidence"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#background">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Person"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#caseStatus">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Case"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#incidentDate">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Case"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#personName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Person"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#reliabilityLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Evidence"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Suspect">
+  <rdfs:subClassOf rdf:resource="#Person"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Witness">
+  <rdfs:subClassOf rdf:resource="#Person"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Evidence"/>
+
+<owl:Class rdf:about="#Case"/>
+
+<owl:Class rdf:about="#Account"/>
+
+<owl:Class rdf:about="#SystemReport">
+  <rdfs:subClassOf rdf:resource="#Evidence"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CommunicationRecord">
+  <rdfs:subClassOf rdf:resource="#Evidence"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Location"/>
+
+<owl:Class rdf:about="#Person"/>
+
+<owl:Class rdf:about="#CCTV">
+  <rdfs:subClassOf rdf:resource="#Evidence"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Motive"/>
+
+<owl:Class rdf:about="#SecurityLog">
+  <rdfs:subClassOf rdf:resource="#Evidence"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Alibi"/>
+
+<owl:Class rdf:about="#Statement">
+  <rdfs:subClassOf rdf:resource="#Evidence"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AccessRecord">
+  <rdfs:subClassOf rdf:resource="#Evidence"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AlibiRecord">
+  <rdfs:subClassOf rdf:resource="#Evidence"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PurchaseRecord">
+  <rdfs:subClassOf rdf:resource="#Evidence"/>
+</owl:Class>
+
+<owl:Class rdf:about="#VerifiedEvidence">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Evidence"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#evidenceStatus"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verified</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#AnomalyEvidence">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Evidence"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#evidenceRole"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anomaly</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#RoutineAccessEvidence">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Evidence"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#evidenceRole"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RoutineAccess</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#Fingerprint">
+  <rdfs:subClassOf rdf:resource="#Evidence"/>
+</owl:Class>
+
+<owl:Class rdf:about="#InterestEvidence">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Evidence"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#evidenceRole"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Interest</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#FinancialRecord">
+  <rdfs:subClassOf rdf:resource="#Evidence"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PresenceEvidence">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Evidence"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#evidenceRole"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Presence</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#MotiveEvidence">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Evidence"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#evidenceRole"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Motive</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#ExplainedByAuthorizedAccess">
+  <rdfs:subClassOf rdf:resource="#Evidence"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RoutineActivityEvidence">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#RoutineAccessEvidence"/>
+        <rdf:Description rdf:about="#ExplainedByAuthorizedAccess"/>
+      </owl:unionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#HighPriorityForInvestigation">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Suspect"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasMotive"/>
+          <owl:someValuesFrom rdf:resource="#Motive"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#linkedTo"/>
+          <owl:onClass>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#VerifiedEvidence"/>
+                <rdf:Description rdf:about="#PresenceEvidence"/>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:onClass>
+          <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#CandidateForFurtherInvestigation">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Suspect"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasMotive"/>
+          <owl:someValuesFrom rdf:resource="#Motive"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#linkedTo"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#VerifiedEvidence"/>
+                <rdf:Description rdf:about="#PresenceEvidence"/>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#AccountAssociatedWithAnomaly">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Suspect"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#ownsAccount"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#Account"/>
+                <owl:Restriction>
+                  <owl:onProperty>
+                    <rdf:Description>
+                      <owl:inverseOf rdf:resource="#recordedUnder"/>
+                    </rdf:Description>
+                  </owl:onProperty>
+                  <owl:someValuesFrom>
+                    <owl:Class>
+                      <owl:intersectionOf rdf:parseType="Collection">
+                        <rdf:Description rdf:about="#VerifiedEvidence"/>
+                        <rdf:Description rdf:about="#AnomalyEvidence"/>
+                      </owl:intersectionOf>
+                    </owl:Class>
+                  </owl:someValuesFrom>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#DocumentedInterest">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Suspect"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasMotive"/>
+          <owl:someValuesFrom rdf:resource="#Motive"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#linkedTo"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#VerifiedEvidence"/>
+                <owl:Class>
+                  <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="#MotiveEvidence"/>
+                    <rdf:Description rdf:about="#InterestEvidence"/>
+                  </owl:unionOf>
+                </owl:Class>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#AlibiNeedsVerification">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Suspect"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasAlibi"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#Alibi"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#supportedBy"/>
+                  <owl:someValuesFrom>
+                    <owl:Class>
+                      <owl:intersectionOf rdf:parseType="Collection">
+                        <rdf:Description rdf:about="#Evidence"/>
+                        <owl:Class>
+                          <owl:unionOf rdf:parseType="Collection">
+                            <owl:Restriction>
+                              <owl:onProperty rdf:resource="#evidenceStatus"/>
+                              <owl:someValuesFrom>
+                                <rdfs:Datatype>
+                                  <owl:oneOf>
+                                    <rdf:Description>
+                                  <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pending</rdf:first>
+                                    <rdf:rest>
+                                    <rdf:Description>
+                                  <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Preliminary</rdf:first>
+                                    <rdf:rest>
+                                    <rdf:Description>
+                                  <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Unverified</rdf:first>
+                                    <rdf:rest>
+                                    <rdf:Description>
+                                  <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inconclusive</rdf:first>
+                                    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                    </rdf:Description>
+                                    </rdf:rest>
+                                    </rdf:Description>
+                                    </rdf:rest>
+                                    </rdf:Description>
+                                    </rdf:rest>
+                                    </rdf:Description>
+                                  </owl:oneOf>
+                                </rdfs:Datatype>
+                              </owl:someValuesFrom>
+                            </owl:Restriction>
+                            <owl:Restriction>
+                              <owl:onProperty rdf:resource="#coversFullPeriod"/>
+                              <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
+                            </owl:Restriction>
+                          </owl:unionOf>
+                        </owl:Class>
+                      </owl:intersectionOf>
+                    </owl:Class>
+                  </owl:someValuesFrom>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#RoutineAccessOnly">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Suspect"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasMotive"/>
+          <owl:onClass rdf:resource="#Motive"/>
+          <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#linkedTo"/>
+          <owl:allValuesFrom rdf:resource="#RoutineActivityEvidence"/>
+        </owl:Restriction>
+        <owl:Class>
+          <owl:unionOf rdf:parseType="Collection">
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#linkedTo"/>
+              <owl:someValuesFrom>
+                <owl:Class>
+                  <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="#VerifiedEvidence"/>
+                    <rdf:Description rdf:about="#RoutineActivityEvidence"/>
+                  </owl:intersectionOf>
+                </owl:Class>
+              </owl:someValuesFrom>
+            </owl:Restriction>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#ownsAccount"/>
+              <owl:someValuesFrom>
+                <owl:Class>
+                  <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="#Account"/>
+                    <owl:Restriction>
+                      <owl:onProperty>
+                        <rdf:Description>
+                          <owl:inverseOf rdf:resource="#recordedUnder"/>
+                        </rdf:Description>
+                      </owl:onProperty>
+                      <owl:someValuesFrom>
+                        <owl:Class>
+                          <owl:intersectionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="#VerifiedEvidence"/>
+                            <rdf:Description rdf:about="#RoutineAccessEvidence"/>
+                          </owl:intersectionOf>
+                        </owl:Class>
+                      </owl:someValuesFrom>
+                    </owl:Restriction>
+                  </owl:intersectionOf>
+                </owl:Class>
+              </owl:someValuesFrom>
+            </owl:Restriction>
+          </owl:unionOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#NoSupportedFlag">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Suspect"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasMotive"/>
+          <owl:onClass rdf:resource="#Motive"/>
+          <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasAlibi"/>
+          <owl:onClass rdf:resource="#Alibi"/>
+          <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#ownsAccount"/>
+          <owl:onClass rdf:resource="#Account"/>
+          <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#linkedTo"/>
+          <owl:onClass rdf:resource="#Evidence"/>
+          <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#P005">
+  <rdf:type rdf:resource="#Suspect"/>
+  <involvedIn rdf:resource="#CASE-002"/>
+  <linkedTo rdf:resource="#E008"/>
+  <hasAccess rdf:resource="#L003"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#linkedTo"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#E008"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasMotive"/>
+      <owl:onClass rdf:resource="#Motive"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasAlibi"/>
+      <owl:onClass rdf:resource="#Alibi"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#ownsAccount"/>
+      <owl:onClass rdf:resource="#Account"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <personName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Olivia Green</personName>
+  <personRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Auction Coordinator</personRole>
+  <background rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Managed the auction event</background>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CASE-002">
+  <rdf:type rdf:resource="#Case"/>
+  <hasSuspect rdf:resource="#P004"/>
+  <hasSuspect rdf:resource="#P005"/>
+  <hasSuspect rdf:resource="#P006"/>
+  <hasWitness rdf:resource="#P011"/>
+  <hasEvidence rdf:resource="#E006"/>
+  <hasEvidence rdf:resource="#E007"/>
+  <hasEvidence rdf:resource="#E008"/>
+  <hasEvidence rdf:resource="#E009"/>
+  <hasEvidence rdf:resource="#E010"/>
+  <caseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Auction House Mystery</caseName>
+  <crimeType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Theft</crimeType>
+  <stolenItem rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aurora Necklace (diamond necklace)</stolenItem>
+  <caseContext rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Private jewelry auction</caseContext>
+  <caseStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Open</caseStatus>
+  <incidentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-05-09T00:00:00</incidentDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E008">
+  <rdf:type rdf:resource="#AccessRecord"/>
+  <foundAt rdf:resource="#L003"/>
+  <evidenceDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Olivia's staff access was recorded near the exhibition room</evidenceDescription>
+  <evidenceStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verified</evidenceStatus>
+  <evidenceRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RoutineAccess</evidenceRole>
+  <reliabilityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</reliabilityLevel>
+  <evidenceDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-05-09T00:00:00</evidenceDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#L003">
+  <rdf:type rdf:resource="#Location"/>
+  <locationName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Auction Exhibition Room</locationName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P010">
+  <rdf:type rdf:resource="#Witness"/>
+  <personName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Witness One</personName>
+  <personRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Museum Visitor</personRole>
+  <background rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Reported seeing a maintenance worker near the gallery</background>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#A001">
+  <rdf:type rdf:resource="#Alibi"/>
+  <supportedBy rdf:resource="#E014"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P009">
+  <rdf:type rdf:resource="#Suspect"/>
+  <involvedIn rdf:resource="#CASE-003"/>
+  <linkedTo rdf:resource="#E014"/>
+  <hasAlibi rdf:resource="#A001"/>
+  <hasAccess rdf:resource="#L006"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#linkedTo"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#E014"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasMotive"/>
+      <owl:onClass rdf:resource="#Motive"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasAlibi"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#A001"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#ownsAccount"/>
+      <owl:onClass rdf:resource="#Account"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <personName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Adam Miller</personName>
+  <personRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Family Representative</personRole>
+  <background rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Had authorized access to the collection</background>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CASE-003">
+  <rdf:type rdf:resource="#Case"/>
+  <hasSuspect rdf:resource="#P007"/>
+  <hasSuspect rdf:resource="#P008"/>
+  <hasSuspect rdf:resource="#P009"/>
+  <hasWitness rdf:resource="#P012"/>
+  <hasEvidence rdf:resource="#E011"/>
+  <hasEvidence rdf:resource="#E012"/>
+  <hasEvidence rdf:resource="#E013"/>
+  <hasEvidence rdf:resource="#E014"/>
+  <hasEvidence rdf:resource="#E015"/>
+  <caseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Royal Vault Secret</caseName>
+  <crimeType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Theft</crimeType>
+  <stolenItem rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Crown Ember (historic diamond)</stolenItem>
+  <caseContext rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Routine vault audit</caseContext>
+  <caseStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Open</caseStatus>
+  <incidentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-07-21T00:00:00</incidentDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E014">
+  <rdf:type rdf:resource="#AlibiRecord"/>
+  <evidenceDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Adam provided documentation placing him at another location (covers only part of the period)</evidenceDescription>
+  <evidenceStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pending</evidenceStatus>
+  <evidenceRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Alibi</evidenceRole>
+  <reliabilityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Medium</reliabilityLevel>
+  <evidenceDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-07-19T00:00:00</evidenceDate>
+  <coversFullPeriod rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</coversFullPeriod>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#L006">
+  <rdf:type rdf:resource="#Location"/>
+  <locationName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vault Entrance</locationName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E015">
+  <rdf:type rdf:resource="#SystemReport"/>
+  <foundAt rdf:resource="#L007"/>
+  <evidenceDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The security system recorded an unexplained interruption; not linked to any person or account</evidenceDescription>
+  <evidenceStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verified</evidenceStatus>
+  <evidenceRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anomaly</evidenceRole>
+  <reliabilityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</reliabilityLevel>
+  <evidenceDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-07-19T00:00:00</evidenceDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#L007">
+  <rdf:type rdf:resource="#Location"/>
+  <locationName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vault Security Control System</locationName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E012">
+  <rdf:type rdf:resource="#AccessRecord"/>
+  <foundAt rdf:resource="#L006"/>
+  <evidenceDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Victor's authorized access was recorded during the relevant period</evidenceDescription>
+  <evidenceStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verified</evidenceStatus>
+  <evidenceRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RoutineAccess</evidenceRole>
+  <reliabilityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</reliabilityLevel>
+  <evidenceDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-07-19T00:00:00</evidenceDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M001">
+  <rdf:type rdf:resource="#Motive"/>
+  <supportedBy rdf:resource="#E005"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E010">
+  <rdf:type rdf:resource="#CommunicationRecord"/>
+  <evidenceDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Messages show Daniel asking about the necklace's availability (documented interest only; no link to the incident)</evidenceDescription>
+  <evidenceStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verified</evidenceStatus>
+  <evidenceRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Interest</evidenceRole>
+  <reliabilityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</reliabilityLevel>
+  <evidenceDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-04-20T00:00:00</evidenceDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CASE-001">
+  <rdf:type rdf:resource="#Case"/>
+  <hasSuspect rdf:resource="#P001"/>
+  <hasSuspect rdf:resource="#P002"/>
+  <hasSuspect rdf:resource="#P003"/>
+  <hasWitness rdf:resource="#P010"/>
+  <hasEvidence rdf:resource="#E001"/>
+  <hasEvidence rdf:resource="#E002"/>
+  <hasEvidence rdf:resource="#E003"/>
+  <hasEvidence rdf:resource="#E004"/>
+  <hasEvidence rdf:resource="#E005"/>
+  <caseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Missing Diamond</caseName>
+  <crimeType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Theft</crimeType>
+  <stolenItem rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Blue Star (rare diamond)</stolenItem>
+  <caseContext rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Museum exhibition</caseContext>
+  <caseStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Open</caseStatus>
+  <incidentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-03-14T00:00:00</incidentDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P001">
+  <rdf:type rdf:resource="#Suspect"/>
+  <involvedIn rdf:resource="#CASE-001"/>
+  <linkedTo rdf:resource="#E001"/>
+  <linkedTo rdf:resource="#E002"/>
+  <linkedTo rdf:resource="#E005"/>
+  <hasMotive rdf:resource="#M001"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#linkedTo"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#E001"/>
+            <rdf:Description rdf:about="#E002"/>
+            <rdf:Description rdf:about="#E005"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasMotive"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#M001"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasAlibi"/>
+      <owl:onClass rdf:resource="#Alibi"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#ownsAccount"/>
+      <owl:onClass rdf:resource="#Account"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <personName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Michael Brown</personName>
+  <personRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Visitor</personRole>
+  <background rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Had a possible financial motive</background>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P002">
+  <rdf:type rdf:resource="#Suspect"/>
+  <involvedIn rdf:resource="#CASE-001"/>
+  <linkedTo rdf:resource="#E003"/>
+  <hasAccess rdf:resource="#L002"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#linkedTo"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#E003"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasMotive"/>
+      <owl:onClass rdf:resource="#Motive"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasAlibi"/>
+      <owl:onClass rdf:resource="#Alibi"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#ownsAccount"/>
+      <owl:onClass rdf:resource="#Account"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <personName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sarah Wilson</personName>
+  <personRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Museum Curator</personRole>
+  <background rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Had authorized access</background>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P003">
+  <rdf:type rdf:resource="#Suspect"/>
+  <involvedIn rdf:resource="#CASE-001"/>
+  <hasAccess rdf:resource="#L002"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#linkedTo"/>
+      <owl:onClass rdf:resource="#Evidence"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasMotive"/>
+      <owl:onClass rdf:resource="#Motive"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasAlibi"/>
+      <owl:onClass rdf:resource="#Alibi"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#ownsAccount"/>
+      <owl:onClass rdf:resource="#Account"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <personName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">David Clark</personName>
+  <personRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Maintenance Contractor</personRole>
+  <background rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Had previous access to the exhibition area</background>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E001">
+  <rdf:type rdf:resource="#Fingerprint"/>
+  <foundAt rdf:resource="#L001"/>
+  <evidenceDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Partial fingerprint recovered from display case; preliminary comparison indicates a possible match</evidenceDescription>
+  <evidenceStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Preliminary</evidenceStatus>
+  <evidenceRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Presence</evidenceRole>
+  <reliabilityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Medium</reliabilityLevel>
+  <evidenceDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-03-15T00:00:00</evidenceDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E002">
+  <rdf:type rdf:resource="#CCTV"/>
+  <foundAt rdf:resource="#L002"/>
+  <evidenceDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Footage shows Michael near the exhibition area (establishes presence only)</evidenceDescription>
+  <evidenceStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verified</evidenceStatus>
+  <evidenceRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Presence</evidenceRole>
+  <reliabilityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</reliabilityLevel>
+  <evidenceDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-03-14T00:00:00</evidenceDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E003">
+  <rdf:type rdf:resource="#AccessRecord"/>
+  <foundAt rdf:resource="#L002"/>
+  <evidenceDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sarah's authorized entry during the relevant period</evidenceDescription>
+  <evidenceStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verified</evidenceStatus>
+  <evidenceRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RoutineAccess</evidenceRole>
+  <reliabilityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</reliabilityLevel>
+  <evidenceDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-03-14T00:00:00</evidenceDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E004">
+  <rdf:type rdf:resource="#Statement"/>
+  <foundAt rdf:resource="#L002"/>
+  <reportedBy rdf:resource="#P010"/>
+  <evidenceDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Witness reports seeing a maintenance worker near the gallery; the witness did not identify anyone and the statement is not linked to any named person</evidenceDescription>
+  <evidenceStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Unverified</evidenceStatus>
+  <evidenceRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Statement</evidenceRole>
+  <reliabilityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Low</reliabilityLevel>
+  <evidenceDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-03-15T00:00:00</evidenceDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E005">
+  <rdf:type rdf:resource="#FinancialRecord"/>
+  <evidenceDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Documents indicate Michael had significant financial difficulties</evidenceDescription>
+  <evidenceStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verified</evidenceStatus>
+  <evidenceRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Motive</evidenceRole>
+  <reliabilityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</reliabilityLevel>
+  <evidenceDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-02-28T00:00:00</evidenceDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E011">
+  <rdf:type rdf:resource="#SecurityLog"/>
+  <foundAt rdf:resource="#L007"/>
+  <recordedUnder rdf:resource="#AC001"/>
+  <evidenceDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">An unusual maintenance event was recorded under Nina's security account; who actually performed it is not established</evidenceDescription>
+  <evidenceStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verified</evidenceStatus>
+  <evidenceRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anomaly</evidenceRole>
+  <reliabilityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</reliabilityLevel>
+  <evidenceDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-07-19T00:00:00</evidenceDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P007">
+  <rdf:type rdf:resource="#Suspect"/>
+  <involvedIn rdf:resource="#CASE-003"/>
+  <linkedTo rdf:resource="#E012"/>
+  <hasAccess rdf:resource="#L006"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#linkedTo"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#E012"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasMotive"/>
+      <owl:onClass rdf:resource="#Motive"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasAlibi"/>
+      <owl:onClass rdf:resource="#Alibi"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#ownsAccount"/>
+      <owl:onClass rdf:resource="#Account"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <personName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Victor Adams</personName>
+  <personRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Collection Manager</personRole>
+  <background rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Responsible for managing the collection</background>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P008">
+  <rdf:type rdf:resource="#Suspect"/>
+  <involvedIn rdf:resource="#CASE-003"/>
+  <ownsAccount rdf:resource="#AC001"/>
+  <hasAccess rdf:resource="#L007"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#linkedTo"/>
+      <owl:onClass rdf:resource="#Evidence"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasMotive"/>
+      <owl:onClass rdf:resource="#Motive"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasAlibi"/>
+      <owl:onClass rdf:resource="#Alibi"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#ownsAccount"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#AC001"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <personName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nina Roberts</personName>
+  <personRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Security Technician</personRole>
+  <background rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Responsible for maintaining security systems</background>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P012">
+  <rdf:type rdf:resource="#Witness"/>
+  <personName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Witness Three</personName>
+  <personRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vault Staff Member</personRole>
+  <background rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Reported seeing a person near the vault</background>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E013">
+  <rdf:type rdf:resource="#Statement"/>
+  <foundAt rdf:resource="#L006"/>
+  <reportedBy rdf:resource="#P012"/>
+  <evidenceDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A staff member reported seeing a person near the vault; the person was not identified</evidenceDescription>
+  <evidenceStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Unverified</evidenceStatus>
+  <evidenceRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Statement</evidenceRole>
+  <reliabilityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Low</reliabilityLevel>
+  <evidenceDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-07-20T00:00:00</evidenceDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E009">
+  <rdf:type rdf:resource="#CCTV"/>
+  <foundAt rdf:resource="#L004"/>
+  <evidenceDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Emma appears in footage near the security office (her normal workplace)</evidenceDescription>
+  <evidenceStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verified</evidenceStatus>
+  <evidenceRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Presence</evidenceRole>
+  <reliabilityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</reliabilityLevel>
+  <evidenceDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-05-09T00:00:00</evidenceDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#L004">
+  <rdf:type rdf:resource="#Location"/>
+  <locationName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Auction Security Office</locationName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P004">
+  <rdf:type rdf:resource="#Suspect"/>
+  <involvedIn rdf:resource="#CASE-002"/>
+  <linkedTo rdf:resource="#E006"/>
+  <linkedTo rdf:resource="#E010"/>
+  <hasMotive rdf:resource="#M002"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#linkedTo"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#E006"/>
+            <rdf:Description rdf:about="#E010"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasMotive"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#M002"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasAlibi"/>
+      <owl:onClass rdf:resource="#Alibi"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#ownsAccount"/>
+      <owl:onClass rdf:resource="#Account"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <personName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Daniel White</personName>
+  <personRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Jewelry Collector</personRole>
+  <background rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Had previously expressed interest in the necklace</background>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P006">
+  <rdf:type rdf:resource="#Suspect"/>
+  <involvedIn rdf:resource="#CASE-002"/>
+  <linkedTo rdf:resource="#E009"/>
+  <hasAccess rdf:resource="#L004"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#linkedTo"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#E009"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasMotive"/>
+      <owl:onClass rdf:resource="#Motive"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasAlibi"/>
+      <owl:onClass rdf:resource="#Alibi"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#ownsAccount"/>
+      <owl:onClass rdf:resource="#Account"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <personName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Emma Taylor</personName>
+  <personRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Security Assistant</personRole>
+  <background rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Worked in the auction building</background>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P011">
+  <rdf:type rdf:resource="#Witness"/>
+  <personName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Witness Two</personName>
+  <personRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Auction Attendee</personRole>
+  <background rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Noticed someone carrying a jewelry box near the exit</background>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E006">
+  <rdf:type rdf:resource="#PurchaseRecord"/>
+  <evidenceDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Daniel previously attempted to purchase the necklace (documented interest only; no link to the incident)</evidenceDescription>
+  <evidenceStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verified</evidenceStatus>
+  <evidenceRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Interest</evidenceRole>
+  <reliabilityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</reliabilityLevel>
+  <evidenceDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-04-02T00:00:00</evidenceDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E007">
+  <rdf:type rdf:resource="#Statement"/>
+  <foundAt rdf:resource="#L005"/>
+  <reportedBy rdf:resource="#P011"/>
+  <evidenceDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A witness noticed someone carrying a jewelry box near the exit; the person was not identified</evidenceDescription>
+  <evidenceStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Unverified</evidenceStatus>
+  <evidenceRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Statement</evidenceRole>
+  <reliabilityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Low</reliabilityLevel>
+  <evidenceDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-05-09T00:00:00</evidenceDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M002">
+  <rdf:type rdf:resource="#Motive"/>
+  <supportedBy rdf:resource="#E006"/>
+  <supportedBy rdf:resource="#E010"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AC001">
+  <rdf:type rdf:resource="#Account"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#L002">
+  <rdf:type rdf:resource="#Location"/>
+  <locationName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Exhibition Gallery</locationName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#L005">
+  <rdf:type rdf:resource="#Location"/>
+  <locationName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Auction House Exit</locationName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#L001">
+  <rdf:type rdf:resource="#Location"/>
+  <locationName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Blue Star Display Case</locationName>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="urn:swrl#p"/>
+
+<swrl:Variable rdf:about="urn:swrl#e"/>
+
+<swrl:Variable rdf:about="urn:swrl#l"/>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#linkedTo"/>
+          <swrl:argument1 rdf:resource="urn:swrl#p"/>
+          <swrl:argument2 rdf:resource="urn:swrl#e"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#foundAt"/>
+              <swrl:argument1 rdf:resource="urn:swrl#e"/>
+              <swrl:argument2 rdf:resource="urn:swrl#l"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#hasAccess"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#p"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#l"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#ExplainedByAuthorizedAccess"/>
+          <swrl:argument1 rdf:resource="urn:swrl#e"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Case"/>
+    <rdf:Description rdf:about="#Person"/>
+    <rdf:Description rdf:about="#Evidence"/>
+    <rdf:Description rdf:about="#Location"/>
+    <rdf:Description rdf:about="#Account"/>
+    <rdf:Description rdf:about="#Motive"/>
+    <rdf:Description rdf:about="#Alibi"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Fingerprint"/>
+    <rdf:Description rdf:about="#CCTV"/>
+    <rdf:Description rdf:about="#Statement"/>
+    <rdf:Description rdf:about="#AccessRecord"/>
+    <rdf:Description rdf:about="#FinancialRecord"/>
+    <rdf:Description rdf:about="#PurchaseRecord"/>
+    <rdf:Description rdf:about="#CommunicationRecord"/>
+    <rdf:Description rdf:about="#SecurityLog"/>
+    <rdf:Description rdf:about="#SystemReport"/>
+    <rdf:Description rdf:about="#AlibiRecord"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Suspect"/>
+    <rdf:Description rdf:about="#Witness"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#CASE-001"/>
+    <rdf:Description rdf:about="#CASE-002"/>
+    <rdf:Description rdf:about="#CASE-003"/>
+    <rdf:Description rdf:about="#P001"/>
+    <rdf:Description rdf:about="#P002"/>
+    <rdf:Description rdf:about="#P003"/>
+    <rdf:Description rdf:about="#P004"/>
+    <rdf:Description rdf:about="#P005"/>
+    <rdf:Description rdf:about="#P006"/>
+    <rdf:Description rdf:about="#P007"/>
+    <rdf:Description rdf:about="#P008"/>
+    <rdf:Description rdf:about="#P009"/>
+    <rdf:Description rdf:about="#P010"/>
+    <rdf:Description rdf:about="#P011"/>
+    <rdf:Description rdf:about="#P012"/>
+    <rdf:Description rdf:about="#L001"/>
+    <rdf:Description rdf:about="#L002"/>
+    <rdf:Description rdf:about="#L003"/>
+    <rdf:Description rdf:about="#L004"/>
+    <rdf:Description rdf:about="#L005"/>
+    <rdf:Description rdf:about="#L006"/>
+    <rdf:Description rdf:about="#L007"/>
+    <rdf:Description rdf:about="#E001"/>
+    <rdf:Description rdf:about="#E002"/>
+    <rdf:Description rdf:about="#E003"/>
+    <rdf:Description rdf:about="#E004"/>
+    <rdf:Description rdf:about="#E005"/>
+    <rdf:Description rdf:about="#E006"/>
+    <rdf:Description rdf:about="#E007"/>
+    <rdf:Description rdf:about="#E008"/>
+    <rdf:Description rdf:about="#E009"/>
+    <rdf:Description rdf:about="#E010"/>
+    <rdf:Description rdf:about="#E011"/>
+    <rdf:Description rdf:about="#E012"/>
+    <rdf:Description rdf:about="#E013"/>
+    <rdf:Description rdf:about="#E014"/>
+    <rdf:Description rdf:about="#E015"/>
+    <rdf:Description rdf:about="#M001"/>
+    <rdf:Description rdf:about="#M002"/>
+    <rdf:Description rdf:about="#A001"/>
+    <rdf:Description rdf:about="#AC001"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+
+</rdf:RDF>
